@@ -1,0 +1,10 @@
+{
+  "headline": ["Small tools,", "real edges."],
+  "intro": "A changing collection of experiments, utilities, and projects built to learn by doing.",
+  "projects": [
+    {"name":"AIGCGuard","description":"A detection and repair system for action-guided non-compliant generated content.","stack":"Vue 3 · Flask · Docker","url":"https://github.com/Ll0veU/AIGCGuard"},
+    {"name":"VideoCaptioner","description":"A practical captioning workflow for turning video into accessible text.","stack":"Python · Media","url":"https://github.com/Ll0veU/VideoCaptioner"},
+    {"name":"gpt-web-terminal","description":"A browser-based terminal interface for experimenting with local tools.","stack":"Web · Systems","url":"https://github.com/Ll0veU/gpt-web-terminal"},
+    {"name":"OpenNCC Docs","description":"Documentation and notes for open-source hardware and software.","stack":"Docs · Open source","url":"https://github.com/Ll0veU/OpenNCC-Docs"}
+  ]
+}
