@@ -65,6 +65,13 @@ export function setLang(next) {
   lang.value = normalized
   setStoredLang(normalized)
   syncDocumentLang(normalized)
+  try {
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', normalized)
+      window.history.replaceState({}, '', url.toString())
+    }
+  } catch {}
   return normalized
 }
 
