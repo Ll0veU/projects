@@ -1,10 +1,332 @@
 {
-  "headline": ["Small tools,", "real edges."],
-  "intro": "A changing collection of experiments, utilities, and projects built to learn by doing.",
+  "meta": {
+    "title": {
+      "en": "Projects · Yizhao Xiao — ll0veu.xyz",
+      "zh": "项目与科研 · 肖逸钊 — ll0veu.xyz"
+    }
+  },
+  "eyebrow": {
+    "en": "Selected Research & Engineering",
+    "zh": "科研课题与工程实践"
+  },
+  "headline": {
+    "en": ["Engineering", "& Research."],
+    "zh": ["工程实践与", "科研探索。"]
+  },
+  "intro": {
+    "en": "Selected work spanning dexterous robotic manipulation, cyber-physical power simulation, AI safety, and systems tooling—balancing academic rigor with production engineering.",
+    "zh": "涵盖灵巧手具身操作、电力信息融合仿真、AIGC 内容安全与系统底层工具的代表性项目，兼顾学术研究深度与工程落地质量。"
+  },
+  "filters": [
+    { "id": "all", "label": { "en": "All", "zh": "全部" } },
+    { "id": "research-ai", "label": { "en": "Research & AI", "zh": "科研与 AI" } },
+    { "id": "systems-security", "label": { "en": "Systems & Security", "zh": "系统与安全" } }
+  ],
+  "categoryLabels": {
+    "research-ai": { "en": "Research & AI", "zh": "科研与 AI" },
+    "systems-security": { "en": "Systems & Security", "zh": "系统与安全" }
+  },
+  "ui": {
+    "privateCode": { "en": "No public repo", "zh": "暂无公开仓库" },
+    "filterAria": { "en": "Filter projects by category", "zh": "按类别筛选项目" }
+  },
   "projects": [
-    {"name":"AIGCGuard","description":"A detection and repair system for action-guided non-compliant generated content.","stack":"Vue 3 · Flask · Docker","url":"https://github.com/Ll0veU/AIGCGuard"},
-    {"name":"VideoCaptioner","description":"A practical captioning workflow for turning video into accessible text.","stack":"Python · Media","url":"https://github.com/Ll0veU/VideoCaptioner"},
-    {"name":"gpt-web-terminal","description":"A browser-based terminal interface for experimenting with local tools.","stack":"Web · Systems","url":"https://github.com/Ll0veU/gpt-web-terminal"},
-    {"name":"OpenNCC Docs","description":"Documentation and notes for open-source hardware and software.","stack":"Docs · Open source","url":"https://github.com/Ll0veU/OpenNCC-Docs"}
-  ]
+    {
+      "id": "RES-GRASP",
+      "category": "research-ai",
+      "period": "2025.11 – 2026.05",
+      "name": {
+        "en": "RGB-D Vision-Based Cooperative Grasping Planning for Robotic Arms and Dexterous Hands",
+        "zh": "基于 RGB-D 视觉的机械臂与灵巧手协同抓取规划研究"
+      },
+      "role": {
+        "en": "Undergraduate Thesis · Wuhan University · Advisor: Prof. Xiaochuan Shi",
+        "zh": "本科毕业设计 · 武汉大学 · 导师：石小川教授"
+      },
+      "description": {
+        "en": "Adapted DemoFunGrasp to the 19-DoF underactuated BeingBeyond D1 dexterous hand with dual-dimension conditioning (3D affordance point and 9 Dexonomy styles); built a PointNet (128D from 512-point object clouds) + Actor-Critic MLP policy (13D continuous action) trained via PPO-Clip across up to 8,000 parallel NVIDIA Isaac Gym environments.",
+        "zh": "将 DemoFunGrasp 框架适配至 19 自由度欠驱动 BeingBeyond D1 灵巧手，实现三维功能性可供性点与 9 种 Dexonomy 抓取姿态的双重条件控制；构建基于 PointNet（512 点云提取 128 维几何特征）与 Actor-Critic MLP（13 维连续动作）的视觉运动策略，使用 PPO-Clip 在 NVIDIA Isaac Gym 中扩展至多达 8,000 个并行仿真环境。"
+      },
+      "metrics": {
+        "en": [
+          "76.08% peak train success",
+          "76.24% unseen-category success",
+          "91.58% style accuracy",
+          "4.15 cm affordance distance"
+        ],
+        "zh": [
+          "76.08% 最高训练成功率",
+          "76.24% 未见类别成功率",
+          "91.58% 姿态准确率",
+          "4.15 cm 可供性距离"
+        ]
+      },
+      "stack": ["PyTorch", "PointNet", "PPO-Clip", "NVIDIA Isaac Gym", "ROS", "OpenCV"],
+      "status": { "en": "Thesis", "zh": "毕业设计" },
+      "links": []
+    },
+    {
+      "id": "RES-POWER",
+      "category": "research-ai",
+      "period": "2023.08 – 2024.07",
+      "name": {
+        "en": "Cybersecurity Simulation Platform for Electric Power Systems",
+        "zh": "电力信息靶场架构设计与联合仿真"
+      },
+      "role": {
+        "en": "Research Assistant · Wuhan University National Innovation Project · Advisor: Assoc. Prof. Fei Tang",
+        "zh": "研究成员 · 武汉大学国家级大创项目 · 导师：唐飞副教授"
+      },
+      "description": {
+        "en": "Proposed IEEE-33-bus cyber-physical modeling integrating power and information networks under simulated DoS/DDoS attacks; built a PyQt5 visualization interface for MATLAB/Simulink outputs and evaluated grid vulnerability via Analytic Hierarchy Process (AHP).",
+        "zh": "提出基于 IEEE-33 节点的电力-信息融合建模方案与联合仿真平台，模拟 DoS/DDoS 攻击下的系统脆弱性；使用 PyQt5 开发图形界面可视化 MATLAB/Simulink 仿真输出，并通过层次分析法（AHP）评估电网脆弱性。"
+      },
+      "metrics": {
+        "en": [
+          "National Excellent Project",
+          "MEMA 2024 (JPCS)",
+          "Software Copyright 2024SR0888723",
+          "Patent App. CN119026317A"
+        ],
+        "zh": [
+          "国家级优秀结项",
+          "MEMA 2024 会议论文",
+          "软件著作权 2024SR0888723",
+          "发明专利申请公开 CN119026317A"
+        ]
+      },
+      "stack": ["Python", "PyQt5", "MATLAB/Simulink", "IEEE-33 Bus", "AHP"],
+      "status": { "en": "National Innovation", "zh": "国家级大创" },
+      "links": [
+        {
+          "label": { "en": "MEMA 2024 DOI", "zh": "MEMA 2024 论文 (DOI)" },
+          "url": "https://doi.org/10.1088/1742-6596/2785/1/012094"
+        }
+      ]
+    },
+    {
+      "id": "PROJ-AIGCGUARD",
+      "category": "research-ai",
+      "period": "2025.05 – 2025.07",
+      "name": {
+        "en": "AIGCGuard: Scene-Graph-Based AIGC Safety & Repair",
+        "zh": "AIGCGuard：面向动作引导式不合规内容的检测与修复系统"
+      },
+      "role": {
+        "en": "National InfoSec Contest (University 1st Prize) · Advisor: Prof. Run Wang",
+        "zh": "全国大学生信息安全竞赛（校级一等奖）· 导师：汪润教授"
+      },
+      "description": {
+        "en": "Bidirectional compliance framework modeling unsafe attributes, explicit relations, and latent relations via scene graphs for entity-level text-to-image repair; deployed as a Vue 3 + Flask + Docker web detection and reconstruction system.",
+        "zh": "提出面向文生图 AIGC 的场景图双向合规框架，建模不安全属性、显式关系与隐式关系并实现实体级内容修复；基于 Vue 3 + Flask + Docker 构建前后端检测与重构系统。"
+      },
+      "metrics": {
+        "en": [
+          "95.52% NSFW F1",
+          "95% content removal",
+          "76.34% image consistency",
+          "87.52% prompt repair",
+          "96.53% open-world acc."
+        ],
+        "zh": [
+          "95.52% NSFW 检测 F1",
+          "95% 内容移除率",
+          "76.34% 图像一致性",
+          "87.52% 提示词修复率",
+          "96.53% 开放世界准确率"
+        ]
+      },
+      "stack": ["Vue 3", "Flask", "Docker", "Scene Graph", "T2I Safety"],
+      "status": { "en": "Contest", "zh": "竞赛" },
+      "links": []
+    },
+    {
+      "id": "PROJ-ATTENDANCE",
+      "category": "research-ai",
+      "period": "2025.05",
+      "name": {
+        "en": "Smart Attendance System Using Face Recognition & Liveness Detection",
+        "zh": "基于人脸识别与活体检测的智能考勤系统"
+      },
+      "role": {
+        "en": "Content Security Practice Project · Supervisor: Qiaochu Xiong",
+        "zh": "内容安全实践项目 · 指导教师：熊翘楚"
+      },
+      "description": {
+        "en": "B/S attendance system featuring real-time video streaming, Python/Flask backend database matching, YOLOv8 face detection/recognition, and Tencent Cloud SDK liveness verification; evaluated across local, YOLOv8-based, and cloud modes on a self-collected dataset.",
+        "zh": "基于 B/S 架构与 Python/Flask 后端实现前后端实时视频流传输与面部数据库匹配，集成 YOLOv8 人脸检测识别与腾讯云 SDK 活体检测，并在自建数据集上完成本地、YOLOv8 与云端三模式评估。"
+      },
+      "metrics": {
+        "en": [
+          "3 modes (Local / YOLOv8 / Cloud)",
+          "Real-time B/S video stream"
+        ],
+        "zh": [
+          "本地 / YOLOv8 / 云端三模式评估",
+          "实时 B/S 视频流考勤"
+        ]
+      },
+      "stack": ["Python", "Flask", "YOLOv8", "Tencent Cloud SDK", "OpenCV"],
+      "status": { "en": "Coursework", "zh": "课程实践" },
+      "links": []
+    },
+    {
+      "id": "PROJ-GOSHAWK",
+      "category": "systems-security",
+      "period": "2024.12",
+      "name": {
+        "en": "Reproduction & Evaluation of Goshawk Memory-Corruption Detector",
+        "zh": "Goshawk 内存破坏检测工具复现与评估"
+      },
+      "role": {
+        "en": "Team Lead · Software Security Practice · Supervisor: Prof. Jianming Fu",
+        "zh": "组长 · 软件安全实践项目 · 指导教师：傅建明教授"
+      },
+      "description": {
+        "en": "Built C memory-corruption test cases derived from OpenSSL and Redis inside a Clang + CodeChecker + Docker environment to reproduce and evaluate Goshawk's static memory-corruption detection workflow.",
+        "zh": "基于 Clang、CodeChecker 与 Docker 搭建可复现实验环境，构造衍生自 OpenSSL 与 Redis 的 C 语言内存破坏测试集，完成 Goshawk 漏洞检测工具的复现与效果评估。"
+      },
+      "metrics": {
+        "en": [
+          "83.3% detection rate",
+          "OpenSSL & Redis derived cases"
+        ],
+        "zh": [
+          "83.3% 漏洞检出率",
+          "OpenSSL & Redis 衍生用例"
+        ]
+      },
+      "stack": ["C", "Clang", "CodeChecker", "Docker"],
+      "status": { "en": "Coursework", "zh": "课程实践" },
+      "links": []
+    },
+    {
+      "id": "PROJ-K2TOOL",
+      "category": "systems-security",
+      "period": "2026",
+      "name": {
+        "en": "k2tool (phicomm-k2-flashing)",
+        "zh": "k2tool（phicomm-k2-flashing）"
+      },
+      "role": {
+        "en": "Open-Source Utility · Cross-Platform Python CLI",
+        "zh": "开源工具 · 跨平台 Python CLI"
+      },
+      "description": {
+        "en": "Cross-platform Python CLI encapsulating verified OpenWrt 23.05.4 post-configuration workflows for Phicomm K2 A2: SHA-256 verified backups, Chinese LuCI setup, LAN-to-LAN AP/Wi-Fi configuration, and nlbwmon traffic monitoring.",
+        "zh": "面向斐讯 K2 A2 与 OpenWrt 23.05.4 的跨平台 Python 命令行工具，封装 SHA-256 校验备份、中文 LuCI 配置、LAN-to-LAN AP/Wi-Fi 设置与 nlbwmon 流量监控等已验证流程。"
+      },
+      "metrics": {
+        "en": [
+          "OpenWrt 23.05.4 workflow",
+          "SHA-256 verified backups"
+        ],
+        "zh": [
+          "OpenWrt 23.05.4 全流程",
+          "SHA-256 校验备份"
+        ]
+      },
+      "stack": ["Python", "CLI", "OpenWrt 23.05.4", "LuCI"],
+      "status": { "en": "Open Source", "zh": "开源项目" },
+      "links": [
+        {
+          "label": { "en": "GitHub", "zh": "GitHub 仓库" },
+          "url": "https://github.com/Ll0veU/phicomm-k2-flashing"
+        }
+      ]
+    },
+    {
+      "id": "PROJ-SYSTEMS-LABS",
+      "category": "systems-security",
+      "period": "2023 – 2025",
+      "name": {
+        "en": "Systems & Security Foundations",
+        "zh": "系统底层与安全基础实践"
+      },
+      "role": {
+        "en": "Coursework & Open-Source Labs · Wuhan University",
+        "zh": "课程实践与开源仓库 · 武汉大学"
+      },
+      "description": {
+        "en": "Core systems and cryptography implementations across hardware, kernel, and OS layers: single/multi-cycle MIPS CPU FPGA design in Verilog, Orange's x86 OS kernel with Bochs debugging notes, AES/Rijndael GF(256) lookup-table benchmark in C, and macOS GPT/MBR disk partition parser in C, alongside SM4 FPGA and COLD-Attack black-box LLM jailbreak experiments.",
+        "zh": "涵盖硬件、内核与操作系统层的底层与密码学实践：Verilog 单/多周期 MIPS CPU FPGA 实现、基于 Orange's 的 x86 内核与 macOS Bochs 调试记录、AES/Rijndael GF(256) 查表法 C 语言性能对比、macOS GPT/MBR 分区解析器，以及 SM4 FPGA 与基于 COLD 攻击的大模型黑盒越狱实验。"
+      },
+      "metrics": {
+        "en": [
+          "4 public GitHub repos",
+          "Verilog · x86 ASM · C"
+        ],
+        "zh": [
+          "4 个公开 GitHub 仓库",
+          "Verilog · x86 汇编 · C 语言"
+        ]
+      },
+      "stack": ["Verilog", "x86 Assembly", "C", "Bochs", "Vivado"],
+      "status": { "en": "Coursework", "zh": "课程实践" },
+      "links": [
+        {
+          "label": { "en": "MIPS CPU", "zh": "MIPS CPU" },
+          "url": "https://github.com/Ll0veU/WHU_MIPSCPU_COD_Project"
+        },
+        {
+          "label": { "en": "OS Kernel", "zh": "OS 内核" },
+          "url": "https://github.com/Ll0veU/os_kernel_design"
+        },
+        {
+          "label": { "en": "Rijndael AES", "zh": "Rijndael AES" },
+          "url": "https://github.com/Ll0veU/Rijndael_Alg"
+        },
+        {
+          "label": { "en": "macOS Partition", "zh": "macOS 分区解析" },
+          "url": "https://github.com/Ll0veU/macOS-disk-partition"
+        }
+      ]
+    },
+    {
+      "id": "PROJ-GARDEN",
+      "category": "systems-security",
+      "period": "2026",
+      "name": {
+        "en": "Digital Garden MPA (ll0veu.xyz)",
+        "zh": "Digital Garden 个人数字花园多站架构"
+      },
+      "role": {
+        "en": "Personal Web Architecture · 5 Independent Repositories",
+        "zh": "个人网站架构 · 五仓库独立部署"
+      },
+      "description": {
+        "en": "Multi-repository Vue 3 + Vite + Tailwind CSS v3 personal web architecture spanning five independent GitHub Pages deployments (home, blog, resume-site, projects, contact) with synchronized dark/light theme and bilingual ZH/EN navigation.",
+        "zh": "基于 Vue 3 + Vite + Tailwind CSS v3 的五仓库独立部署个人数字花园架构（home、blog、resume-site、projects、contact），实现跨站统一设计规范、亮暗双主题与中英双语同步切换。"
+      },
+      "metrics": {
+        "en": [
+          "5 GitHub Pages repos",
+          "Shared tokens · ZH/EN"
+        ],
+        "zh": [
+          "5 个 GitHub Pages 仓库",
+          "统一设计令牌 · 中英双语"
+        ]
+      },
+      "stack": ["Vue 3", "Vite", "Tailwind CSS", "pnpm", "GitHub Pages"],
+      "status": { "en": "Open Source", "zh": "开源项目" },
+      "links": [
+        {
+          "label": { "en": "GitHub", "zh": "GitHub 仓库" },
+          "url": "https://github.com/Ll0veU/Ll0veU.github.io"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "note": {
+      "en": "Full academic credentials, internships, and honors are detailed on the Resume page.",
+      "zh": "完整教育背景、实习经历与荣誉奖项详见简历页。"
+    },
+    "links": [
+      { "label": { "en": "Resume", "zh": "简历" }, "href": "/resume-site/", "external": false },
+      { "label": { "en": "Contact", "zh": "联系" }, "href": "/contact/", "external": false },
+      { "label": { "en": "GitHub", "zh": "GitHub" }, "href": "https://github.com/Ll0veU", "external": true }
+    ]
+  }
 }
