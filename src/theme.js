@@ -1,8 +1,8 @@
 /**
- * Theme bootstrap — must run before Vue mounts to avoid FOUC.
- * Call applyInitialTheme() once in main.js (before createApp).
+ * Theme bootstrap — light-first academic paper default.
+ * Call applyInitialTheme() once in main.js before Vue mounts.
  */
-const KEY = 'll0veu-theme'
+const KEY = 'll0veu-theme-v2'
 
 export function getStoredTheme() {
   try { return localStorage.getItem(KEY) } catch { return null }
@@ -12,13 +12,9 @@ export function setStoredTheme(t) {
   try { localStorage.setItem(KEY, t) } catch {}
 }
 
-export function systemPrefersDark() {
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true
-}
-
 export function applyInitialTheme() {
   const stored = getStoredTheme()
-  const dark = stored ? stored === 'dark' : systemPrefersDark()
+  const dark = stored === 'dark'
   document.documentElement.classList.toggle('dark', dark)
 }
 

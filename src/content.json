@@ -5,13 +5,9 @@
       "zh": "项目与科研 · 肖一招 — ll0veu.xyz"
     }
   },
-  "eyebrow": {
-    "en": "Selected Research & Engineering",
-    "zh": "科研课题与工程实践"
-  },
-  "headline": {
-    "en": ["Engineering", "& Research."],
-    "zh": ["工程实践与", "科研探索。"]
+  "heading": {
+    "en": "Projects & Research",
+    "zh": "科研与项目"
   },
   "intro": {
     "en": "Selected work spanning dexterous robotic manipulation, cyber-physical power simulation, AI safety, and systems tooling—balancing academic rigor with production engineering.",

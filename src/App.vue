@@ -28,31 +28,24 @@ const filteredProjects = computed(() => {
   if (activeFilter.value === 'all') return content.projects
   return content.projects.filter((p) => p.category === activeFilter.value)
 })
-
-const formatIndex = (idx) => String(idx + 1).padStart(2, '0')
 </script>
 
 <template>
   <SiteHeader />
   <main class="shell">
-    <header class="pt-[4vw] md:pt-[5vw] pb-[3vw] max-w-read reveal">
-      <p class="eyebrow">{{ pick(content.eyebrow) }}</p>
-      <h1
-        :class="[
-          'font-display font-bold text-[clamp(2.5rem,7vw,5.5rem)] m-0 break-words',
-          lang === 'zh' ? 'leading-[1.12] tracking-tight' : 'leading-[0.92] tracking-tightest'
-        ]"
-      >
-        {{ pick(content.headline)[0] }}<br>
-        <em class="not-italic text-accent">{{ pick(content.headline)[1] }}</em>
+    <header class="pb-6 border-b border-line reveal">
+      <h1 class="font-display font-semibold text-[1.95rem] sm:text-[2.2rem] leading-tight tracking-tight text-ink m-0">
+        {{ pick(content.heading) }}
       </h1>
-      <p class="lede">{{ pick(content.intro) }}</p>
+      <p class="lede mt-2.5 mb-0 max-w-2xl">
+        {{ pick(content.intro) }}
+      </p>
 
-      <!-- Category filter tabs with live counts -->
+      <!-- Category filter pills -->
       <div
         role="tablist"
         :aria-label="pick(content.ui.filterAria)"
-        class="mt-8 flex flex-wrap items-center gap-2.5"
+        class="mt-5 flex flex-wrap items-center gap-2"
       >
         <button
           v-for="tab in content.filters"
@@ -62,17 +55,17 @@ const formatIndex = (idx) => String(idx + 1).padStart(2, '0')
           :aria-selected="activeFilter === tab.id"
           @click="activeFilter = tab.id"
           :class="[
-            'px-3.5 py-2 border rounded-sm font-mono text-[0.74rem] tracking-[0.04em] transition-colors duration-200 inline-flex items-center gap-2',
+            'px-3.5 py-1.5 rounded-md border text-[0.82rem] font-medium transition-colors inline-flex items-center gap-2',
             activeFilter === tab.id
-              ? 'border-accent text-accent bg-panel'
-              : 'border-line text-muted hover:text-ink hover:border-muted'
+              ? 'border-accent bg-accentSoft text-accent'
+              : 'border-line bg-panel text-muted hover:text-ink hover:border-accent/40'
           ]"
         >
           <span>{{ pick(tab.label) }}</span>
           <span
             :class="[
-              'text-[0.68rem] px-1.5 py-0.5 rounded-sm',
-              activeFilter === tab.id ? 'bg-accent/15 text-accent' : 'bg-line/40 text-muted'
+              'font-mono text-[0.7rem] px-1.5 py-0.5 rounded',
+              activeFilter === tab.id ? 'bg-bg text-accent' : 'bg-bg/80 text-muted'
             ]"
           >
             {{ counts[tab.id] ?? 0 }}
@@ -81,51 +74,51 @@ const formatIndex = (idx) => String(idx + 1).padStart(2, '0')
       </div>
     </header>
 
-    <section class="project-list border-t border-line delay-1">
+    <section class="divide-y divide-line delay-1">
       <article
-        v-for="(project, idx) in filteredProjects"
+        v-for="project in filteredProjects"
         :key="project.id"
-        class="project-card grid gap-4 md:grid-cols-[3rem_1fr] items-start border-b border-line py-8 md:py-9"
+        class="py-7 grid gap-2 md:gap-6 md:grid-cols-[10rem_1fr] items-start"
       >
-        <span class="card-index pt-1">{{ formatIndex(idx) }}</span>
+        <div class="flex md:flex-col items-center md:items-start gap-2 pt-0.5">
+          <time class="font-mono text-[0.8rem] text-muted">{{ project.period }}</time>
+          <span class="px-2 py-0.5 rounded bg-accentSoft text-accent font-mono text-[0.68rem] font-medium">
+            {{ pick(content.categoryLabels[project.category]) }}
+          </span>
+        </div>
 
         <div class="min-w-0">
-          <!-- Meta row: category, period, status badge -->
-          <div class="flex flex-wrap items-center gap-2 mb-2.5 font-mono text-[0.68rem] tracking-[0.06em] uppercase">
-            <span class="text-acid">{{ pick(content.categoryLabels[project.category]) }}</span>
-            <span class="text-line">·</span>
-            <span class="text-muted">{{ project.period }}</span>
-            <span class="px-2 py-0.5 border border-line rounded-sm text-muted bg-panel/60">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="font-display font-semibold text-[1.18rem] sm:text-[1.28rem] leading-snug text-ink break-words m-0">
+              {{ pick(project.name) }}
+            </h2>
+            <span class="font-mono text-[0.68rem] px-2 py-0.5 rounded border border-line bg-panel text-muted shrink-0">
               {{ pick(project.status) }}
             </span>
           </div>
 
-          <h2 class="font-display font-medium text-[1.45rem] md:text-[1.8rem] leading-snug text-ink break-words m-0">
-            {{ pick(project.name) }}
-          </h2>
-
-          <p class="text-[0.88rem] text-muted font-medium mt-1.5 leading-snug break-words">
+          <p class="text-[0.85rem] text-muted font-medium mt-1 mb-2.5 break-words">
             {{ pick(project.role) }}
           </p>
 
-          <p class="text-ink/90 leading-relaxed max-w-[48rem] mt-3.5 break-words">
+          <p class="text-[0.92rem] text-ink/85 leading-relaxed mt-0 mb-3 break-words">
             {{ pick(project.description) }}
           </p>
 
           <!-- Verified metrics -->
-          <ul v-if="pick(project.metrics)?.length" class="flex flex-wrap gap-2 mt-4 list-none p-0 m-0">
+          <ul v-if="pick(project.metrics)?.length" class="flex flex-wrap gap-1.5 mb-3.5 list-none p-0 m-0">
             <li
               v-for="metric in pick(project.metrics)"
               :key="metric"
-              class="font-mono text-[0.72rem] px-2.5 py-1 border border-line bg-panel rounded-sm text-ink break-words"
+              class="font-mono text-[0.72rem] px-2.5 py-0.5 rounded bg-panel border border-line text-ink break-words"
             >
               {{ metric }}
             </li>
           </ul>
 
-          <!-- Bottom bar: tech stack + verified external links / private status -->
-          <div class="mt-5 pt-4 border-t border-line/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.68rem] uppercase tracking-[0.06em] text-acid">
+          <!-- Tech stack + verified links -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-2.5 border-t border-line/70">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.72rem] text-muted">
               <template v-for="(tech, tIdx) in project.stack" :key="tech">
                 <span>{{ tech }}</span>
                 <span v-if="tIdx < project.stack.length - 1" class="text-line">·</span>
@@ -139,7 +132,7 @@ const formatIndex = (idx) => String(idx + 1).padStart(2, '0')
                 :href="link.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-line rounded-sm font-mono text-[0.7rem] tracking-[0.04em] text-ink hover:border-accent hover:text-accent transition-colors duration-200"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-line bg-panel text-[0.78rem] font-medium text-accent hover:border-accent transition-colors"
               >
                 <span>{{ pick(link.label) }}</span>
                 <span aria-hidden="true">↗</span>
@@ -147,7 +140,7 @@ const formatIndex = (idx) => String(idx + 1).padStart(2, '0')
             </div>
             <span
               v-else
-              class="font-mono text-[0.68rem] tracking-[0.04em] text-muted shrink-0"
+              class="font-mono text-[0.72rem] text-muted shrink-0"
             >
               {{ pick(content.ui.privateCode) }}
             </span>
@@ -156,16 +149,16 @@ const formatIndex = (idx) => String(idx + 1).padStart(2, '0')
       </article>
     </section>
 
-    <footer class="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[0.88rem] text-muted">
+    <footer class="mt-10 pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[0.84rem] text-muted">
       <p class="m-0 leading-relaxed">{{ pick(content.footer.note) }}</p>
-      <div class="flex flex-wrap items-center gap-4 font-mono text-[0.72rem] uppercase tracking-[0.06em] shrink-0">
+      <div class="flex flex-wrap items-center gap-5 font-medium shrink-0">
         <a
           v-for="item in content.footer.links"
           :key="item.href"
           :href="item.href"
           :target="item.external ? '_blank' : undefined"
           :rel="item.external ? 'noopener noreferrer' : undefined"
-          class="hover:text-accent transition-colors duration-200 inline-flex items-center gap-1"
+          class="hover:text-accent transition-colors inline-flex items-center gap-1"
         >
           <span>{{ pick(item.label) }}</span>
           <span v-if="item.external" aria-hidden="true">↗</span>
